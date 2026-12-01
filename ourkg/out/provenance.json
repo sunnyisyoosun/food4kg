@@ -455,6 +455,16 @@
   "argv": "e_autism.py",
   "env": {}
  },
+ "personalize_final.csv": {
+  "at": "2026-12-01 12:35:01",
+  "argv": "knhanes_final.py",
+  "env": {}
+ },
+ "personalize_final_foods.csv": {
+  "at": "2026-12-01 12:35:01",
+  "argv": "knhanes_final.py",
+  "env": {}
+ },
  "power_bound.csv": {
   "at": "2026-11-30 16:26:15",
   "argv": "e_autism.py",

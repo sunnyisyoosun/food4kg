@@ -1,0 +1,361 @@
+e_source,top10,food_name,food_group,serving_g,share_of_people,sanity_flag
+equal,plain,"Fish, salmon, coho, wild, cooked, dry heat",Finfish and Shellfish Products,131.5,0.4694330601092896,False
+equal,plain,"Fish, salmon, chum, canned, drained solids with bone",Finfish and Shellfish Products,141.8,0.453551912568306,False
+equal,plain,"Fish, salmon, pink, canned, drained solids",Finfish and Shellfish Products,144.9,0.4369877049180328,False
+equal,plain,"Fish, salmon, sockeye, cooked, dry heat",Finfish and Shellfish Products,120.0,0.3932718579234973,False
+equal,plain,"Mustard spinach, (tendergreen), raw",Vegetables and Vegetable Products,150.0,0.33145491803278687,False
+equal,plain,"Fish, salmon, pink, canned, total can contents",Finfish and Shellfish Products,155.0,0.32991803278688525,False
+equal,plain,"Fish, salmon, coho, wild, raw",Finfish and Shellfish Products,137.0,0.29405737704918034,False
+equal,plain,"Fish, mackerel, Pacific and jack, mixed species, raw",Finfish and Shellfish Products,126.6,0.28688524590163933,False
+equal,plain,"Fish, mackerel, Atlantic, raw",Finfish and Shellfish Products,97.6,0.2614412568306011,False
+equal,plain,"Fish, salmon, sockeye, canned, drained solids",Finfish and Shellfish Products,119.8,0.23599726775956284,False
+equal,plain,"Mushrooms, brown, italian, or crimini, exposed to ultraviolet light, raw",Vegetables and Vegetable Products,72.0,0.22643442622950818,False
+equal,plain,"Broccoli raab, cooked",Vegetables and Vegetable Products,261.0,0.22540983606557377,False
+equal,plain,"Brussels sprouts, frozen, unprepared",Vegetables and Vegetable Products,189.5,0.20867486338797814,False
+equal,plain,"Collards, raw",Vegetables and Vegetable Products,116.5,0.1948428961748634,False
+equal,plain,"Fish, salmon, Atlantic, farmed, cooked, dry heat",Finfish and Shellfish Products,97.1,0.1801571038251366,False
+equal,plain,"Pork, fresh, variety meats and by-products, kidneys, raw",Pork Products,173.0,0.17469262295081966,False
+equal,plain,"Mustard spinach, (tendergreen), cooked, boiled, drained, without salt",Vegetables and Vegetable Products,180.0,0.17076502732240437,False
+equal,plain,"Vinespinach, (basella), raw",Vegetables and Vegetable Products,116.5,0.15539617486338797,False
+equal,plain,"Fish, salmon, Atlantic, farmed, raw",Finfish and Shellfish Products,96.2,0.1521516393442623,False
+equal,plain,"Lamb, variety meats and by-products, kidneys, cooked, braised","Lamb, Veal, and Game Products",146.0,0.15146857923497267,False
+equal,plain,"Mushrooms, portabella, exposed to ultraviolet light, raw",Vegetables and Vegetable Products,85.0,0.15044398907103826,False
+equal,plain,"Fish, trout, rainbow, farmed, cooked, dry heat",Finfish and Shellfish Products,78.0,0.14566256830601093,False
+equal,plain,"Salmon, sockeye, canned, total can contents",Finfish and Shellfish Products,130.7,0.14549180327868852,False
+equal,plain,"Fish, salmon, raw",Finfish and Shellfish Products,106.4,0.14156420765027322,False
+equal,plain,"Chicken, liver, all classes, raw",Poultry Products,78.5,0.12721994535519127,False
+equal,plain,"Emu, outside drum, raw",Poultry Products,194.2,0.12090163934426229,False
+equal,plain,"Fish, carp, raw",Finfish and Shellfish Products,151.5,0.12021857923497267,False
+equal,plain,"Chicken, broilers or fryers, giblets, cooked, simmered",Poultry Products,115.0,0.11560792349726776,False
+equal,plain,"Fish, Salmon, pink, canned, drained solids, without skin and bones",Finfish and Shellfish Products,147.1,0.11526639344262295,False
+equal,plain,"Broccoli, frozen, chopped, unprepared",Vegetables and Vegetable Products,220.0,0.1135587431693989,False
+equal,diversified,"Mustard spinach, (tendergreen), raw",Vegetables and Vegetable Products,150.0,0.500853825136612,False
+equal,diversified,"Seeds, sisymbrium sp. seeds, whole, dried",Nut and Seed Products,51.2,0.41991120218579236,False
+equal,diversified,"Fish, salmon, pink, canned, drained solids",Finfish and Shellfish Products,144.9,0.38558743169398907,False
+equal,diversified,"Broccoli raab, cooked",Vegetables and Vegetable Products,261.0,0.335724043715847,False
+equal,diversified,"Fish, mackerel, Pacific and jack, mixed species, raw",Finfish and Shellfish Products,126.6,0.335724043715847,False
+equal,diversified,"Mushrooms, brown, italian, or crimini, exposed to ultraviolet light, raw",Vegetables and Vegetable Products,72.0,0.32991803278688525,False
+equal,diversified,"Sushi, topped with eel",Restaurant Foods,140.0,0.3131830601092896,False
+equal,diversified,"Oranges, raw, with peel",Fruits and Fruit Juices,164.5,0.2942281420765027,False
+equal,diversified,"Margarine,spread, 35-39% fat, tub",Fats and Oils,57.3,0.2923497267759563,False
+equal,diversified,"Salmon, sockeye, canned, total can contents",Finfish and Shellfish Products,130.7,0.23497267759562843,False
+equal,diversified,"Brussels sprouts, frozen, unprepared",Vegetables and Vegetable Products,189.5,0.21994535519125682,False
+equal,diversified,"Emu, outside drum, raw",Poultry Products,194.2,0.21191939890710382,False
+equal,diversified,"Collards, raw",Vegetables and Vegetable Products,116.5,0.21157786885245902,False
+equal,diversified,"Beverages, Orange juice drink",Beverages,249.0,0.20457650273224043,False
+equal,diversified,"Winged bean leaves, raw",Vegetables and Vegetable Products,116.5,0.18288934426229508,False
+equal,diversified,"Pork, fresh, variety meats and by-products, kidneys, raw",Pork Products,173.0,0.17810792349726776,False
+equal,diversified,"Fish, mackerel, Atlantic, raw",Finfish and Shellfish Products,97.6,0.16956967213114754,False
+equal,diversified,"Sushi roll, eel",Restaurant Foods,150.0,0.15846994535519127,False
+equal,diversified,"Pork, fresh, loin, tenderloin, separable lean only, raw",Pork Products,183.5,0.1526639344262295,False
+equal,diversified,"Snack, BALANCE, original bar",Snacks,48.2,0.15044398907103826,False
+equal,diversified,"Stewed salmon, Puerto Rican style",Finfish and Shellfish Products,137.0,0.1489071038251366,False
+equal,diversified,"Vegetable juice, BOLTHOUSE FARMS, DAILY GREENS",Vegetables and Vegetable Products,269.0,0.13575819672131148,False
+equal,diversified,"Juice, apple, grape and pear blend, with added ascorbic acid and calcium",Fruits and Fruit Juices,250.0,0.13148907103825136,False
+equal,diversified,"Fish, salmon, chum, canned, drained solids with bone",Finfish and Shellfish Products,141.8,0.12380464480874318,False
+equal,diversified,"Game meat, caribou, raw","Lamb, Veal, and Game Products",157.5,0.12158469945355191,False
+equal,diversified,"Fish, carp, raw",Finfish and Shellfish Products,151.5,0.11782786885245902,False
+equal,diversified,"Guavas, common, raw",Fruits and Fruit Juices,110.0,0.11646174863387979,False
+equal,diversified,"Fish, salmon, sockeye, cooked, dry heat",Finfish and Shellfish Products,120.0,0.1130464480874317,False
+equal,diversified,"Cheese,  with wine",Dairy and Egg Products,65.1,0.11099726775956284,False
+equal,diversified,"Water, NFS",Beverages,240.0,0.10484972677595629,False
+equal,korean,"Fish, mackerel, Atlantic, raw",Finfish and Shellfish Products,97.6,0.899931693989071,False
+equal,korean,"Fish, halibut, Atlantic and Pacific, raw",Finfish and Shellfish Products,144.5,0.8726092896174863,False
+equal,korean,"Fish, tuna, light, canned in oil, drained solids",Finfish and Shellfish Products,101.0,0.8625341530054644,False
+equal,korean,"Broccoli, cooked, boiled, drained, without salt",Vegetables and Vegetable Products,140.0,0.7547814207650273,False
+equal,korean,"Mangos, raw",Fruits and Fruit Juices,250.5,0.6651297814207651,False
+equal,korean,"Tomato juice, canned, without salt added",Vegetables and Vegetable Products,182.0,0.6420765027322405,False
+equal,korean,"Oranges, raw, all commercial varieties",Fruits and Fruit Juices,155.5,0.6282445355191257,False
+equal,korean,"Kefir, lowfat, plain, LIFEWAY",Dairy and Egg Products,243.0,0.5927254098360656,False
+equal,korean,"Kiwifruit, ZESPRI SunGold, raw",Fruits and Fruit Juices,81.0,0.568818306010929,False
+equal,korean,"Spinach, cooked, boiled, drained, without salt",Vegetables and Vegetable Products,180.0,0.5227117486338798,False
+equal,korean,"Pork, fresh, leg (ham), whole, separable lean only, raw",Pork Products,147.1,0.4093237704918033,False
+equal,korean,"Yogurt, vanilla, low fat.",Dairy and Egg Products,227.0,0.23702185792349728,False
+equal,korean,"Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",Poultry Products,166.7,0.23565573770491804,False
+equal,korean,"Chicken, roasting, light meat, meat only, raw",Poultry Products,159.5,0.1878415300546448,False
+equal,korean,"Vegetable juice cocktail, canned",Vegetables and Vegetable Products,217.5,0.1678620218579235,False
+equal,korean,"Peppers, sweet, yellow, raw",Vegetables and Vegetable Products,119.0,0.15693306010928962,False
+equal,korean,"Peppers, sweet, red, raw",Vegetables and Vegetable Products,92.0,0.12380464480874318,False
+equal,korean,"Tofu, extra firm, prepared with nigari",Legumes and Legume Products,91.0,0.11509562841530055,False
+equal,korean,"Potsticker or wonton, pork and vegetable, frozen, unprepared","Meals, Entrees, and Side Dishes",145.0,0.0976775956284153,False
+equal,korean,"Mung beans, mature seeds, sprouted, raw",Vegetables and Vegetable Products,222.0,0.0860655737704918,False
+equal,korean,"Mushrooms, oyster, raw",Vegetables and Vegetable Products,86.0,0.0703551912568306,False
+equal,korean,"Strawberries, raw",Fruits and Fruit Juices,140.6,0.06369535519125682,False
+equal,korean,"Pork, fresh, spareribs, separable lean and fat, raw",Pork Products,72.2,0.06147540983606557,False
+equal,korean,"Milk, fluid, 1% fat, without added vitamin A and vitamin D",Dairy and Egg Products,244.0,0.05874316939890711,False
+equal,korean,"Beverages, coffee, ready to drink, vanilla, light, milk based, sweetened",Beverages,281.0,0.056864754098360656,False
+equal,korean,"Spinach, raw",Vegetables and Vegetable Products,157.0,0.0546448087431694,False
+equal,korean,"Pork, fresh, loin, whole, separable lean and fat, raw",Pork Products,101.0,0.04952185792349727,False
+equal,korean,"Beverages, coffee, ready to drink, milk based, sweetened",Beverages,262.0,0.037739071038251366,False
+equal,korean,"Pork, fresh, loin, center loin (chops), bone-in, separable lean only, cooked, pan-fried",Pork Products,102.6,0.037739071038251366,True
+equal,korean,"Rice, white, long-grain, precooked or instant, enriched, prepared",Cereal Grains and Pasta,161.3,0.03756830601092896,True
+equal,blend_0.5,"Fish, mackerel, Atlantic, raw",Finfish and Shellfish Products,97.6,0.8787568306010929,False
+equal,blend_0.5,"Spinach, cooked, boiled, drained, without salt",Vegetables and Vegetable Products,180.0,0.4405737704918033,False
+equal,blend_0.5,"Seeds, sisymbrium sp. seeds, whole, dried",Nut and Seed Products,51.2,0.39241803278688525,False
+equal,blend_0.5,"Fish, salmon, pink, canned, drained solids",Finfish and Shellfish Products,144.9,0.3823428961748634,False
+equal,blend_0.5,"Broccoli, cooked, boiled, drained, without salt",Vegetables and Vegetable Products,140.0,0.3698770491803279,False
+equal,blend_0.5,"Fish, tuna, light, canned in oil, drained solids",Finfish and Shellfish Products,101.0,0.35911885245901637,False
+equal,blend_0.5,"Mustard spinach, (tendergreen), raw",Vegetables and Vegetable Products,150.0,0.3328210382513661,False
+equal,blend_0.5,"Pork, fresh, leg (ham), whole, separable lean only, raw",Pork Products,147.1,0.3307718579234973,False
+equal,blend_0.5,"Mushrooms, brown, italian, or crimini, exposed to ultraviolet light, raw",Vegetables and Vegetable Products,72.0,0.30396174863387976,False
+equal,blend_0.5,"Sushi, topped with eel",Restaurant Foods,140.0,0.3010587431693989,False
+equal,blend_0.5,"Margarine,spread, 35-39% fat, tub",Fats and Oils,57.3,0.2838114754098361,False
+equal,blend_0.5,"Broccoli raab, cooked",Vegetables and Vegetable Products,261.0,0.24077868852459017,False
+equal,blend_0.5,"Kiwifruit, ZESPRI SunGold, raw",Fruits and Fruit Juices,81.0,0.20474726775956284,False
+equal,blend_0.5,"Emu, outside drum, raw",Poultry Products,194.2,0.19757513661202186,False
+equal,blend_0.5,"Pork, fresh, variety meats and by-products, kidneys, raw",Pork Products,173.0,0.17708333333333334,False
+equal,blend_0.5,"Beverages, Orange juice drink",Beverages,249.0,0.1757172131147541,False
+equal,blend_0.5,"Oranges, raw, with peel",Fruits and Fruit Juices,164.5,0.1750341530054645,False
+equal,blend_0.5,"Peppers, sweet, yellow, raw",Vegetables and Vegetable Products,119.0,0.16120218579234974,False
+equal,blend_0.5,"Mangos, raw",Fruits and Fruit Juices,250.5,0.15146857923497267,False
+equal,blend_0.5,"Sushi roll, eel",Restaurant Foods,150.0,0.15095628415300547,False
+equal,blend_0.5,"Peppers, sweet, red, raw",Vegetables and Vegetable Products,92.0,0.13473360655737704,False
+equal,blend_0.5,"Fish, salmon, chum, canned, drained solids with bone",Finfish and Shellfish Products,141.8,0.12004781420765027,False
+equal,blend_0.5,"Fish, salmon, sockeye, cooked, dry heat",Finfish and Shellfish Products,120.0,0.11253415300546447,False
+equal,blend_0.5,"Winged bean leaves, raw",Vegetables and Vegetable Products,116.5,0.11116803278688525,False
+equal,blend_0.5,"Oranges, raw, all commercial varieties",Fruits and Fruit Juices,155.5,0.10792349726775956,False
+equal,blend_0.5,"Game meat, caribou, raw","Lamb, Veal, and Game Products",157.5,0.10450819672131148,False
+equal,blend_0.5,"Juice, apple, grape and pear blend, with added ascorbic acid and calcium",Fruits and Fruit Juices,250.0,0.10416666666666667,False
+equal,blend_0.5,"Cheese,  with wine",Dairy and Egg Products,65.1,0.10314207650273224,False
+equal,blend_0.5,"Water, NFS",Beverages,240.0,0.1014344262295082,False
+equal,blend_0.5,"Vegetable juice, BOLTHOUSE FARMS, DAILY GREENS",Vegetables and Vegetable Products,269.0,0.10075136612021858,False
+equal,blend_1,"Fish, mackerel, Atlantic, raw",Finfish and Shellfish Products,97.6,0.899077868852459,False
+equal,blend_1,"Fish, tuna, light, canned in oil, drained solids",Finfish and Shellfish Products,101.0,0.6750341530054644,False
+equal,blend_1,"Broccoli, cooked, boiled, drained, without salt",Vegetables and Vegetable Products,140.0,0.6559084699453552,False
+equal,blend_1,"Spinach, cooked, boiled, drained, without salt",Vegetables and Vegetable Products,180.0,0.4854849726775956,False
+equal,blend_1,"Pork, fresh, leg (ham), whole, separable lean only, raw",Pork Products,147.1,0.4144467213114754,False
+equal,blend_1,"Oranges, raw, all commercial varieties",Fruits and Fruit Juices,155.5,0.39293032786885246,False
+equal,blend_1,"Fish, salmon, pink, canned, drained solids",Finfish and Shellfish Products,144.9,0.36441256830601093,False
+equal,blend_1,"Seeds, sisymbrium sp. seeds, whole, dried",Nut and Seed Products,51.2,0.32564890710382516,False
+equal,blend_1,"Peppers, sweet, red, raw",Vegetables and Vegetable Products,92.0,0.29491120218579236,False
+equal,blend_1,"Sushi, topped with eel",Restaurant Foods,140.0,0.2696379781420765,False
+equal,blend_1,"Mushrooms, brown, italian, or crimini, exposed to ultraviolet light, raw",Vegetables and Vegetable Products,72.0,0.26707650273224043,False
+equal,blend_1,"Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",Poultry Products,166.7,0.26417349726775957,False
+equal,blend_1,"Peppers, sweet, yellow, raw",Vegetables and Vegetable Products,119.0,0.26366120218579236,False
+equal,blend_1,"Margarine,spread, 35-39% fat, tub",Fats and Oils,57.3,0.2629781420765027,False
+equal,blend_1,"Kiwifruit, ZESPRI SunGold, raw",Fruits and Fruit Juices,81.0,0.25905054644808745,False
+equal,blend_1,"Strawberries, raw",Fruits and Fruit Juices,140.6,0.1953551912568306,False
+equal,blend_1,"Chicken, roasting, light meat, meat only, raw",Poultry Products,159.5,0.18254781420765026,False
+equal,blend_1,"Spinach, raw",Vegetables and Vegetable Products,157.0,0.18220628415300547,False
+equal,blend_1,"Emu, outside drum, raw",Poultry Products,194.2,0.15881147540983606,False
+equal,blend_1,"Pork, fresh, variety meats and by-products, kidneys, raw",Pork Products,173.0,0.1559084699453552,False
+equal,blend_1,"Sushi roll, eel",Restaurant Foods,150.0,0.1323428961748634,False
+equal,blend_1,"Beverages, Orange juice drink",Beverages,249.0,0.12243852459016394,False
+equal,blend_1,"Fish, salmon, chum, canned, drained solids with bone",Finfish and Shellfish Products,141.8,0.11509562841530055,False
+equal,blend_1,"Fish, salmon, sockeye, cooked, dry heat",Finfish and Shellfish Products,120.0,0.11031420765027322,False
+equal,blend_1,"Mangos, raw",Fruits and Fruit Juices,250.5,0.10280054644808743,False
+equal,blend_1,"Water, NFS",Beverages,240.0,0.09836065573770492,False
+equal,blend_1,"Cheese,  with wine",Dairy and Egg Products,65.1,0.0858948087431694,False
+equal,blend_1,"Mushrooms, portabella, exposed to ultraviolet light, raw",Vegetables and Vegetable Products,85.0,0.07855191256830601,False
+equal,blend_1,"Milk, malted",Dairy and Egg Products,256.0,0.06335382513661202,False
+equal,blend_1,"Beverages, Kiwi Strawberry Juice Drink",Beverages,425.5,0.05925546448087432,False
+equal,blend_2,"Fish, mackerel, Atlantic, raw",Finfish and Shellfish Products,97.6,0.9096653005464481,False
+equal,blend_2,"Fish, tuna, light, canned in oil, drained solids",Finfish and Shellfish Products,101.0,0.8128415300546448,False
+equal,blend_2,"Broccoli, cooked, boiled, drained, without salt",Vegetables and Vegetable Products,140.0,0.7397540983606558,False
+equal,blend_2,"Spinach, cooked, boiled, drained, without salt",Vegetables and Vegetable Products,180.0,0.5158811475409836,False
+equal,blend_2,"Oranges, raw, all commercial varieties",Fruits and Fruit Juices,155.5,0.4887295081967213,False
+equal,blend_2,"Pork, fresh, leg (ham), whole, separable lean only, raw",Pork Products,147.1,0.4801912568306011,False
+equal,blend_2,"Strawberries, raw",Fruits and Fruit Juices,140.6,0.38165983606557374,False
+equal,blend_2,"Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",Poultry Products,166.7,0.3703893442622951,False
+equal,blend_2,"Chicken, roasting, light meat, meat only, raw",Poultry Products,159.5,0.34204234972677594,False
+equal,blend_2,"Peppers, sweet, red, raw",Vegetables and Vegetable Products,92.0,0.3358948087431694,False
+equal,blend_2,"Peppers, sweet, yellow, raw",Vegetables and Vegetable Products,119.0,0.29030054644808745,False
+equal,blend_2,"Kiwifruit, ZESPRI SunGold, raw",Fruits and Fruit Juices,81.0,0.27578551912568305,False
+equal,blend_2,"Potsticker or wonton, pork and vegetable, frozen, unprepared","Meals, Entrees, and Side Dishes",145.0,0.2701502732240437,False
+equal,blend_2,"Fish, halibut, Atlantic and Pacific, raw",Finfish and Shellfish Products,144.5,0.24026639344262296,False
+equal,blend_2,"Spinach, raw",Vegetables and Vegetable Products,157.0,0.23172814207650272,False
+equal,blend_2,"Margarine,spread, 35-39% fat, tub",Fats and Oils,57.3,0.2262636612021858,False
+equal,blend_2,"Fish, salmon, pink, canned, drained solids",Finfish and Shellfish Products,144.9,0.21226092896174864,False
+equal,blend_2,"Sushi, topped with eel",Restaurant Foods,140.0,0.2103825136612022,False
+equal,blend_2,"Mushrooms, brown, italian, or crimini, exposed to ultraviolet light, raw",Vegetables and Vegetable Products,72.0,0.2023565573770492,False
+equal,blend_2,"Seeds, sisymbrium sp. seeds, whole, dried",Nut and Seed Products,51.2,0.17862021857923496,False
+equal,blend_2,"Mung beans, mature seeds, sprouted, raw",Vegetables and Vegetable Products,222.0,0.16837431693989072,False
+equal,blend_2,"Sushi roll, eel",Restaurant Foods,150.0,0.1014344262295082,False
+equal,blend_2,"Cheese, cheddar",Dairy and Egg Products,51.9,0.09870218579234973,False
+equal,blend_2,"Water, NFS",Beverages,240.0,0.09118852459016394,False
+equal,blend_2,"Pork, fresh, variety meats and by-products, kidneys, raw",Pork Products,173.0,0.08367486338797814,False
+equal,blend_2,"Tofu, extra firm, prepared with nigari",Legumes and Legume Products,91.0,0.06779371584699453,False
+equal,blend_2,"Kefir, lowfat, plain, LIFEWAY",Dairy and Egg Products,243.0,0.06659836065573771,False
+equal,blend_2,"Fish, salmon, chum, canned, drained solids with bone",Finfish and Shellfish Products,141.8,0.061133879781420764,False
+equal,blend_2,"Pork, fresh, loin, whole, separable lean and fat, raw",Pork Products,101.0,0.0584016393442623,False
+equal,blend_2,"Mushrooms, portabella, exposed to ultraviolet light, raw",Vegetables and Vegetable Products,85.0,0.05652322404371585,False
+knhanes,plain,"Brussels sprouts, frozen, unprepared",Vegetables and Vegetable Products,189.5,0.37278005464480873,False
+knhanes,plain,"Mustard spinach, (tendergreen), raw",Vegetables and Vegetable Products,150.0,0.3452868852459016,False
+knhanes,plain,"Chicken, liver, all classes, raw",Poultry Products,78.5,0.29081284153005466,False
+knhanes,plain,"Chicken, liver, all classes, cooked, simmered",Poultry Products,64.5,0.27595628415300544,False
+knhanes,plain,"Chicken, broilers or fryers, giblets, cooked, simmered",Poultry Products,115.0,0.2682718579234973,False
+knhanes,plain,"Chicken, liver, all classes, cooked, pan-fried",Poultry Products,64.5,0.26810109289617484,True
+knhanes,plain,"Spinach, frozen, chopped or leaf, unprepared (Includes foods for USDA's Food Distribution Program)",Vegetables and Vegetable Products,220.0,0.24436475409836064,False
+knhanes,plain,"Asparagus, frozen, unprepared",Vegetables and Vegetable Products,171.0,0.2231898907103825,False
+knhanes,plain,"Vinespinach, (basella), raw",Vegetables and Vegetable Products,116.5,0.22114071038251365,False
+knhanes,plain,"Pork, fresh, variety meats and by-products, kidneys, raw",Pork Products,173.0,0.21721311475409835,False
+knhanes,plain,"Emu, outside drum, raw",Poultry Products,194.2,0.21704234972677597,False
+knhanes,plain,"Spinach, cooked, boiled, drained, without salt",Vegetables and Vegetable Products,180.0,0.2030396174863388,False
+knhanes,plain,"Collards, raw",Vegetables and Vegetable Products,116.5,0.1758879781420765,False
+knhanes,plain,"Cowpeas, common (blackeyes, crowder, southern), mature seeds, cooked, boiled, without salt",Legumes and Legume Products,171.0,0.17400956284153005,False
+knhanes,plain,"Broccoli, frozen, spears, unprepared (Includes foods for USDA's Food Distribution Program)",Vegetables and Vegetable Products,189.5,0.16615437158469945,False
+knhanes,plain,"Emu, flat fillet, raw",Poultry Products,196.1,0.1641051912568306,False
+knhanes,plain,"Emu, inside drums, cooked, broiled",Poultry Products,128.2,0.15932377049180327,False
+knhanes,plain,"Vegetable juice, BOLTHOUSE FARMS, DAILY GREENS",Vegetables and Vegetable Products,269.0,0.15812841530054644,False
+knhanes,plain,"Lamb, variety meats and by-products, kidneys, cooked, braised","Lamb, Veal, and Game Products",146.0,0.15146857923497267,False
+knhanes,plain,Wheat germ,Unclassified,50.1,0.1408811475409836,False
+knhanes,plain,"Beverages, Orange juice drink",Beverages,249.0,0.13353825136612021,False
+knhanes,plain,"Peanuts, NFS",Nut and Seed Products,28.4,0.13012295081967212,False
+knhanes,plain,"Mustard spinach, (tendergreen), cooked, boiled, drained, without salt",Vegetables and Vegetable Products,180.0,0.12961065573770492,False
+knhanes,plain,"Mixed nuts, NFS",Nut and Seed Products,32.9,0.1290983606557377,False
+knhanes,plain,"Spinach, cooked, boiled, drained, with salt",Vegetables and Vegetable Products,180.0,0.12790300546448088,False
+knhanes,plain,"Guavas, common, raw",Fruits and Fruit Juices,110.0,0.11799863387978142,False
+knhanes,plain,"Oranges, raw, with peel",Fruits and Fruit Juices,164.5,0.10997267759562841,False
+knhanes,plain,"Broccoli, frozen, chopped, unprepared",Vegetables and Vegetable Products,220.0,0.10604508196721311,False
+knhanes,plain,"Seeds, sisymbrium sp. seeds, whole, dried",Nut and Seed Products,51.2,0.10075136612021858,False
+knhanes,plain,"Broccoli raab, cooked",Vegetables and Vegetable Products,261.0,0.09972677595628415,False
+knhanes,diversified,"Brussels sprouts, frozen, unprepared",Vegetables and Vegetable Products,189.5,0.4258879781420765,False
+knhanes,diversified,Wheat germ,Unclassified,50.1,0.3410177595628415,False
+knhanes,diversified,"Mustard spinach, (tendergreen), raw",Vegetables and Vegetable Products,150.0,0.327698087431694,False
+knhanes,diversified,"Mixed nuts, NFS",Nut and Seed Products,32.9,0.27783469945355194,False
+knhanes,diversified,"Emu, outside drum, raw",Poultry Products,194.2,0.26366120218579236,False
+knhanes,diversified,"Peanuts, NFS",Nut and Seed Products,28.4,0.24675546448087432,False
+knhanes,diversified,"Vegetable juice, BOLTHOUSE FARMS, DAILY GREENS",Vegetables and Vegetable Products,269.0,0.2197745901639344,False
+knhanes,diversified,"Guavas, common, raw",Fruits and Fruit Juices,110.0,0.2197745901639344,False
+knhanes,diversified,"Cowpeas, common (blackeyes, crowder, southern), mature seeds, cooked, boiled, without salt",Legumes and Legume Products,171.0,0.20594262295081966,False
+knhanes,diversified,"Chicken, liver, all classes, raw",Poultry Products,78.5,0.2023565573770492,False
+knhanes,diversified,"Beverages, Orange juice drink",Beverages,249.0,0.19074453551912568,False
+knhanes,diversified,"Spinach, frozen, chopped or leaf, unprepared (Includes foods for USDA's Food Distribution Program)",Vegetables and Vegetable Products,220.0,0.18049863387978143,False
+knhanes,diversified,"Lentils, mature seeds, cooked, boiled, with salt",Legumes and Legume Products,175.4,0.17383879781420766,False
+knhanes,diversified,"Oranges, raw, with peel",Fruits and Fruit Juices,164.5,0.16700819672131148,False
+knhanes,diversified,"Seeds, sisymbrium sp. seeds, whole, dried",Nut and Seed Products,51.2,0.16171448087431695,False
+knhanes,diversified,"Game meat, deer, tenderloin, separable lean only, cooked, broiled","Lamb, Veal, and Game Products",134.2,0.15761612021857924,False
+knhanes,diversified,"Quail, meat only, raw",Poultry Products,149.3,0.1572745901639344,False
+knhanes,diversified,"Water, NFS",Beverages,240.0,0.1487363387978142,False
+knhanes,diversified,"Asparagus, frozen, unprepared",Vegetables and Vegetable Products,171.0,0.14668715846994534,False
+knhanes,diversified,"Mangos, raw",Fruits and Fruit Juices,250.5,0.14310109289617487,False
+knhanes,diversified,"Broccoli raab, cooked",Vegetables and Vegetable Products,261.0,0.13934426229508196,False
+knhanes,diversified,"Sauce, chili, peppers, hot, immature green, canned","Soups, Sauces, and Gravies",130.0,0.13763661202185792,False
+knhanes,diversified,"Pork, fresh, loin, tenderloin, separable lean only, raw",Pork Products,183.5,0.13763661202185792,False
+knhanes,diversified,"Cashews, salted",Nut and Seed Products,28.4,0.133025956284153,False
+knhanes,diversified,Yeast,Unclassified,12.0,0.13097677595628415,False
+knhanes,diversified,"Garlic bread, NFS",Baked Products,64.1,0.1290983606557377,False
+knhanes,diversified,"Beef, round, eye of round, roast, separable lean only, trimmed to 1/8"" fat, select, raw",Beef Products,168.1,0.12278005464480875,False
+knhanes,diversified,"Veal, shank (fore and hind), separable lean only, raw","Lamb, Veal, and Game Products",185.2,0.10706967213114754,False
+knhanes,diversified,"Mung beans, mature seeds, cooked, boiled, without salt",Legumes and Legume Products,190.5,0.09818989071038252,False
+knhanes,diversified,"Yardlong beans, mature seeds, cooked, boiled, without salt",Legumes and Legume Products,169.5,0.09648224043715847,False
+knhanes,korean,"Broccoli, cooked, boiled, drained, without salt",Vegetables and Vegetable Products,140.0,0.757172131147541,False
+knhanes,korean,"Mangos, raw",Fruits and Fruit Juices,250.5,0.6863046448087432,False
+knhanes,korean,"Fish, mackerel, Atlantic, raw",Finfish and Shellfish Products,97.6,0.6215846994535519,False
+knhanes,korean,"Oranges, raw, all commercial varieties",Fruits and Fruit Juices,155.5,0.5549863387978142,False
+knhanes,korean,"Fish, halibut, Atlantic and Pacific, raw",Finfish and Shellfish Products,144.5,0.5454234972677595,False
+knhanes,korean,"Spinach, cooked, boiled, drained, without salt",Vegetables and Vegetable Products,180.0,0.5039275956284153,False
+knhanes,korean,"Kiwifruit, ZESPRI SunGold, raw",Fruits and Fruit Juices,81.0,0.48514344262295084,False
+knhanes,korean,"Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",Poultry Products,166.7,0.4209357923497268,False
+knhanes,korean,"Tomato juice, canned, without salt added",Vegetables and Vegetable Products,182.0,0.41273907103825136,False
+knhanes,korean,"Chicken, roasting, light meat, meat only, raw",Poultry Products,159.5,0.37329234972677594,False
+knhanes,korean,"Pork, fresh, leg (ham), whole, separable lean only, raw",Pork Products,147.1,0.37158469945355194,False
+knhanes,korean,"Fish, tuna, light, canned in oil, drained solids",Finfish and Shellfish Products,101.0,0.36270491803278687,False
+knhanes,korean,"Mung beans, mature seeds, sprouted, raw",Vegetables and Vegetable Products,222.0,0.3104508196721312,False
+knhanes,korean,"Fish, salmon, chum, raw",Finfish and Shellfish Products,141.5,0.2850068306010929,False
+knhanes,korean,"Rice, white, long-grain, precooked or instant, enriched, prepared",Cereal Grains and Pasta,161.3,0.2542691256830601,True
+knhanes,korean,"Tofu, extra firm, prepared with nigari",Legumes and Legume Products,91.0,0.2033811475409836,False
+knhanes,korean,"Peppers, sweet, yellow, raw",Vegetables and Vegetable Products,119.0,0.17281420765027322,False
+knhanes,korean,"Beef, New Zealand, imported, chuck eye roll, separable lean and fat, raw",Beef Products,110.5,0.16103142076502733,False
+knhanes,korean,"Peppers, sweet, red, raw",Vegetables and Vegetable Products,92.0,0.13422131147540983,False
+knhanes,korean,"Spinach, raw",Vegetables and Vegetable Products,157.0,0.13148907103825136,False
+knhanes,korean,"Potsticker or wonton, pork and vegetable, frozen, unprepared","Meals, Entrees, and Side Dishes",145.0,0.12978142076502733,False
+knhanes,korean,"Vegetable juice cocktail, canned",Vegetables and Vegetable Products,217.5,0.12756147540983606,False
+knhanes,korean,"Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",Cereal Grains and Pasta,162.6,0.12431693989071038,False
+knhanes,korean,"Chicken, broilers or fryers, breast, meat only, cooked, stewed",Poultry Products,95.0,0.09050546448087432,False
+knhanes,korean,"Pasta, cooked, unenriched, without added salt",Cereal Grains and Pasta,116.0,0.0783811475409836,True
+knhanes,korean,"Nuts, almonds, dry roasted, with salt added",Nut and Seed Products,32.8,0.0744535519125683,False
+knhanes,korean,"Kefir, lowfat, plain, LIFEWAY",Dairy and Egg Products,243.0,0.07291666666666667,False
+knhanes,korean,"Strawberries, raw",Fruits and Fruit Juices,140.6,0.06796448087431695,False
+knhanes,korean,"Garlic, raw",Spices and Herbs,5.0,0.06745218579234973,False
+knhanes,korean,"Mushrooms, oyster, raw",Vegetables and Vegetable Products,86.0,0.05942622950819672,False
+knhanes,blend_0.5,"Spinach, cooked, boiled, drained, without salt",Vegetables and Vegetable Products,180.0,0.46260245901639346,False
+knhanes,blend_0.5,Wheat germ,Unclassified,50.1,0.3008879781420765,False
+knhanes,blend_0.5,"Fish, mackerel, Atlantic, raw",Finfish and Shellfish Products,97.6,0.2916666666666667,False
+knhanes,blend_0.5,"Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",Poultry Products,166.7,0.27100409836065575,False
+knhanes,blend_0.5,"Broccoli, cooked, boiled, drained, without salt",Vegetables and Vegetable Products,140.0,0.2696379781420765,False
+knhanes,blend_0.5,"Pork, fresh, leg (ham), whole, separable lean only, raw",Pork Products,147.1,0.2667349726775956,False
+knhanes,blend_0.5,"Mixed nuts, NFS",Nut and Seed Products,32.9,0.24709699453551912,False
+knhanes,blend_0.5,"Brussels sprouts, frozen, unprepared",Vegetables and Vegetable Products,189.5,0.2462431693989071,False
+knhanes,blend_0.5,"Emu, outside drum, raw",Poultry Products,194.2,0.2383879781420765,False
+knhanes,blend_0.5,"Peanuts, NFS",Nut and Seed Products,28.4,0.2231898907103825,False
+knhanes,blend_0.5,"Chicken, liver, all classes, raw",Poultry Products,78.5,0.20116120218579234,False
+knhanes,blend_0.5,"Cowpeas, common (blackeyes, crowder, southern), mature seeds, cooked, boiled, without salt",Legumes and Legume Products,171.0,0.1989412568306011,False
+knhanes,blend_0.5,"Oranges, raw, all commercial varieties",Fruits and Fruit Juices,155.5,0.19655054644808742,False
+knhanes,blend_0.5,"Mangos, raw",Fruits and Fruit Juices,250.5,0.19467213114754098,False
+knhanes,blend_0.5,"Vegetable juice, BOLTHOUSE FARMS, DAILY GREENS",Vegetables and Vegetable Products,269.0,0.19433060109289618,False
+knhanes,blend_0.5,"Fish, tuna, light, canned in oil, drained solids",Finfish and Shellfish Products,101.0,0.1880122950819672,False
+knhanes,blend_0.5,"Mustard spinach, (tendergreen), raw",Vegetables and Vegetable Products,150.0,0.1869877049180328,False
+knhanes,blend_0.5,"Chicken, roasting, light meat, meat only, raw",Poultry Products,159.5,0.18152322404371585,False
+knhanes,blend_0.5,"Beverages, Orange juice drink",Beverages,249.0,0.17366803278688525,False
+knhanes,blend_0.5,"Kiwifruit, ZESPRI SunGold, raw",Fruits and Fruit Juices,81.0,0.1719603825136612,False
+knhanes,blend_0.5,"Lentils, mature seeds, cooked, boiled, with salt",Legumes and Legume Products,175.4,0.1557377049180328,False
+knhanes,blend_0.5,"Water, NFS",Beverages,240.0,0.14617486338797814,False
+knhanes,blend_0.5,"Sauce, chili, peppers, hot, immature green, canned","Soups, Sauces, and Gravies",130.0,0.13370901639344263,False
+knhanes,blend_0.5,"Seeds, sisymbrium sp. seeds, whole, dried",Nut and Seed Products,51.2,0.133025956284153,False
+knhanes,blend_0.5,"Spinach, raw",Vegetables and Vegetable Products,157.0,0.12687841530054644,False
+knhanes,blend_0.5,"Cashews, salted",Nut and Seed Products,28.4,0.12687841530054644,False
+knhanes,blend_0.5,"Peppers, sweet, yellow, raw",Vegetables and Vegetable Products,119.0,0.12397540983606557,False
+knhanes,blend_0.5,"Game meat, deer, tenderloin, separable lean only, cooked, broiled","Lamb, Veal, and Game Products",134.2,0.12141393442622951,False
+knhanes,blend_0.5,"Guavas, common, raw",Fruits and Fruit Juices,110.0,0.11782786885245902,False
+knhanes,blend_0.5,Yeast,Unclassified,12.0,0.1168032786885246,False
+knhanes,blend_1,"Broccoli, cooked, boiled, drained, without salt",Vegetables and Vegetable Products,140.0,0.5833333333333334,False
+knhanes,blend_1,"Fish, mackerel, Atlantic, raw",Finfish and Shellfish Products,97.6,0.5507172131147541,False
+knhanes,blend_1,"Spinach, cooked, boiled, drained, without salt",Vegetables and Vegetable Products,180.0,0.49385245901639346,False
+knhanes,blend_1,"Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",Poultry Products,166.7,0.36799863387978143,False
+knhanes,blend_1,"Pork, fresh, leg (ham), whole, separable lean only, raw",Pork Products,147.1,0.3594603825136612,False
+knhanes,blend_1,"Fish, tuna, light, canned in oil, drained solids",Finfish and Shellfish Products,101.0,0.3592896174863388,False
+knhanes,blend_1,"Chicken, roasting, light meat, meat only, raw",Poultry Products,159.5,0.3360655737704918,False
+knhanes,blend_1,"Oranges, raw, all commercial varieties",Fruits and Fruit Juices,155.5,0.31079234972677594,False
+knhanes,blend_1,"Kiwifruit, ZESPRI SunGold, raw",Fruits and Fruit Juices,81.0,0.23941256830601093,False
+knhanes,blend_1,Wheat germ,Unclassified,50.1,0.23770491803278687,False
+knhanes,blend_1,"Mung beans, mature seeds, sprouted, raw",Vegetables and Vegetable Products,222.0,0.21243169398907105,False
+knhanes,blend_1,"Peppers, sweet, yellow, raw",Vegetables and Vegetable Products,119.0,0.20611338797814208,False
+knhanes,blend_1,"Peppers, sweet, red, raw",Vegetables and Vegetable Products,92.0,0.20116120218579234,False
+knhanes,blend_1,"Mixed nuts, NFS",Nut and Seed Products,32.9,0.19433060109289618,False
+knhanes,blend_1,"Chicken, liver, all classes, raw",Poultry Products,78.5,0.1919398907103825,False
+knhanes,blend_1,"Spinach, raw",Vegetables and Vegetable Products,157.0,0.18869535519125682,False
+knhanes,blend_1,"Emu, outside drum, raw",Poultry Products,194.2,0.18459699453551912,False
+knhanes,blend_1,"Cowpeas, common (blackeyes, crowder, southern), mature seeds, cooked, boiled, without salt",Legumes and Legume Products,171.0,0.18425546448087432,False
+knhanes,blend_1,"Peanuts, NFS",Nut and Seed Products,28.4,0.18049863387978143,False
+knhanes,blend_1,"Mangos, raw",Fruits and Fruit Juices,250.5,0.1791325136612022,False
+knhanes,blend_1,"Beverages, Orange juice drink",Beverages,249.0,0.15744535519125682,False
+knhanes,blend_1,"Strawberries, raw",Fruits and Fruit Juices,140.6,0.14754098360655737,False
+knhanes,blend_1,"Water, NFS",Beverages,240.0,0.14412568306010928,False
+knhanes,blend_1,"Sauce, chili, peppers, hot, immature green, canned","Soups, Sauces, and Gravies",130.0,0.12824453551912568,False
+knhanes,blend_1,"Vegetable juice, BOLTHOUSE FARMS, DAILY GREENS",Vegetables and Vegetable Products,269.0,0.11748633879781421,False
+knhanes,blend_1,"Lentils, mature seeds, cooked, boiled, with salt",Legumes and Legume Products,175.4,0.11390027322404371,False
+knhanes,blend_1,"Cashews, salted",Nut and Seed Products,28.4,0.10416666666666667,False
+knhanes,blend_1,"Seeds, sisymbrium sp. seeds, whole, dried",Nut and Seed Products,51.2,0.10365437158469945,False
+knhanes,blend_1,Yeast,Unclassified,12.0,0.09596994535519125,False
+knhanes,blend_1,"Tomato juice, canned, without salt added",Vegetables and Vegetable Products,182.0,0.0942622950819672,False
+knhanes,blend_2,"Broccoli, cooked, boiled, drained, without salt",Vegetables and Vegetable Products,140.0,0.7296789617486339,False
+knhanes,blend_2,"Fish, mackerel, Atlantic, raw",Finfish and Shellfish Products,97.6,0.6514685792349727,False
+knhanes,blend_2,"Spinach, cooked, boiled, drained, without salt",Vegetables and Vegetable Products,180.0,0.5083674863387978,False
+knhanes,blend_2,"Mung beans, mature seeds, sprouted, raw",Vegetables and Vegetable Products,222.0,0.44808743169398907,False
+knhanes,blend_2,"Fish, tuna, light, canned in oil, drained solids",Finfish and Shellfish Products,101.0,0.446379781420765,False
+knhanes,blend_2,"Pork, fresh, leg (ham), whole, separable lean only, raw",Pork Products,147.1,0.41939890710382516,False
+knhanes,blend_2,"Oranges, raw, all commercial varieties",Fruits and Fruit Juices,155.5,0.4183743169398907,False
+knhanes,blend_2,"Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",Poultry Products,166.7,0.4183743169398907,False
+knhanes,blend_2,"Chicken, roasting, light meat, meat only, raw",Poultry Products,159.5,0.40761612021857924,False
+knhanes,blend_2,"Strawberries, raw",Fruits and Fruit Juices,140.6,0.32667349726775957,False
+knhanes,blend_2,"Potsticker or wonton, pork and vegetable, frozen, unprepared","Meals, Entrees, and Side Dishes",145.0,0.22575136612021857,False
+knhanes,blend_2,"Peppers, sweet, yellow, raw",Vegetables and Vegetable Products,119.0,0.2226775956284153,False
+knhanes,blend_2,"Peppers, sweet, red, raw",Vegetables and Vegetable Products,92.0,0.21021174863387979,False
+knhanes,blend_2,"Spinach, raw",Vegetables and Vegetable Products,157.0,0.20816256830601093,False
+knhanes,blend_2,"Kiwifruit, ZESPRI SunGold, raw",Fruits and Fruit Juices,81.0,0.19415983606557377,False
+knhanes,blend_2,"Chicken, liver, all classes, raw",Poultry Products,78.5,0.16905737704918034,False
+knhanes,blend_2,"Cowpeas, common (blackeyes, crowder, southern), mature seeds, cooked, boiled, without salt",Legumes and Legume Products,171.0,0.15949453551912568,False
+knhanes,blend_2,"Water, NFS",Beverages,240.0,0.1407103825136612,False
+knhanes,blend_2,"Emu, outside drum, raw",Poultry Products,194.2,0.1398565573770492,False
+knhanes,blend_2,"Mangos, raw",Fruits and Fruit Juices,250.5,0.12995218579234974,False
+knhanes,blend_2,"Fish, halibut, Atlantic and Pacific, raw",Finfish and Shellfish Products,144.5,0.12704918032786885,False
+knhanes,blend_2,"Mixed nuts, NFS",Nut and Seed Products,32.9,0.12278005464480875,False
+knhanes,blend_2,"Sauce, chili, peppers, hot, immature green, canned","Soups, Sauces, and Gravies",130.0,0.11765710382513661,False
+knhanes,blend_2,"Beverages, Orange juice drink",Beverages,249.0,0.11099726775956284,False
+knhanes,blend_2,"Peanuts, NFS",Nut and Seed Products,28.4,0.10655737704918032,False
+knhanes,blend_2,Wheat germ,Unclassified,50.1,0.10211748633879782,False
+knhanes,blend_2,"Mushrooms, brown, italian, or crimini, exposed to ultraviolet light, raw",Vegetables and Vegetable Products,72.0,0.08691939890710383,False
+knhanes,blend_2,"Beverages, OCEAN SPRAY, Diet Cranberry Juice",Beverages,237.0,0.08538251366120218,False
+knhanes,blend_2,"Beverages, Cranberry juice cocktail",Beverages,271.0,0.07581967213114754,False
+knhanes,blend_2,"Beans, cranberry (roman), mature seeds, cooked, boiled, without salt",Legumes and Legume Products,147.1,0.07325819672131148,False

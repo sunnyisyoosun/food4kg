@@ -1648,5 +1648,284 @@ class MetaRobustnessTest(_CheckFixture):
         self.assertIn('FAIL', [st for st, *_ in _chk.RESULT])
 
 
+class KnhanesTest(unittest.TestCase):
+    """KNHANES reading rules: places where a mistake still gives plausible numbers."""
+
+    def test_phq9_drops_not_applicable_and_unknown(self):
+        import knhanes
+        rows = [[0] * 9, [3] * 9, [0] * 8 + [9], [8] * 9]
+        d = pd.DataFrame(rows, columns=knhanes.PHQ_ITEMS)
+        s = knhanes.phq9(d)
+        self.assertEqual(s.iloc[0], 0)
+        self.assertEqual(s.iloc[1], 27)
+        self.assertTrue(s.iloc[2:].isna().all())     # 9 unknown and 8 not applicable are not scores
+
+    def test_decode_mixed_encodings(self):
+        import knhanes
+        self.assertEqual(knhanes.decode('수요일'.encode('utf-8')), '수요일')
+        self.assertEqual(knhanes.decode('수요일'.encode('cp949')), '수요일')
+        self.assertEqual(knhanes.decode(3.0), 3.0)
+
+    def test_smoke_codes(self):
+        import knhanes
+        s = knhanes.smoke([1, 2, 3, 8, 9])
+        self.assertEqual(s.iloc[:4].tolist(), [1.0, 1.0, 0.0, 0.0])
+        self.assertTrue(pd.isna(s.iloc[4]))
+
+    def test_kdris_values_match_source(self):
+        """Spot checks against the 2025 KDRI summary tables (pages xii–xx)."""
+        import knhanes
+        t = knhanes.kdris()
+        req = knhanes.requirement(t, 1, 25)
+        self.assertEqual(req.loc['N_VITC', 'target'], 100)
+        self.assertEqual(req.loc['N_CA', 'upper'], 3000)
+        self.assertEqual(req.loc['N_NA', 'upper'], 2300)        # CDRR, not UL
+        self.assertEqual(req.loc['N_K', 'target'], 3500)         # AI when no RNI
+        req = knhanes.requirement(t, 2, 80)                       # top-coded age -> 75+
+        self.assertEqual(req.loc['N_FE', 'target'], 6)
+        self.assertEqual(req.loc['N_B1', 'target'], 0.8)
+        self.assertEqual(req.loc['N_NA', 'upper'], 1800)
+
+    def test_kdris_cover_every_adult_age(self):
+        import knhanes
+        t = knhanes.kdris()
+        n = t.knhanes_var.nunique()
+        for sex in (1, 2):
+            for age in range(19, 81):
+                self.assertEqual(len(knhanes.requirement(t, sex, age)), n, (sex, age))
+
+    def test_kdris_kegg_match_knhanes_map(self):
+        import knhanes
+        t = knhanes.kdris().dropna(subset=['kegg'])
+        for var, kegg in zip(t.knhanes_var, t.kegg):
+            self.assertEqual(knhanes.NUT2KEGG.get(var), kegg, var)
+
+    def test_same_kegg_codes_as_nhanes(self):
+        """If two sources call one nutrient by different KEGG codes, their E cannot be compared."""
+        import knhanes
+        import nhanes
+        self.assertTrue(set(knhanes.NUT2KEGG.values()) <= set(nhanes.NUT2KEGG.values()))
+        self.assertEqual(len(set(knhanes.NUT2KEGG.values())), len(knhanes.NUT2KEGG))
+
+
+class PersonalizeTest(unittest.TestCase):
+    """Rules of methods A and C that would still give a plausible-looking list if broken."""
+
+    def test_egfr_ckd_epi_2021(self):
+        import personalize
+        self.assertAlmostEqual(personalize.egfr(1.0, 60, False), 86.2, delta=0.5)
+        self.assertGreater(personalize.egfr(0.7, 30, True), personalize.egfr(1.5, 30, True))
+
+    def test_conditions_from_exam_values(self):
+        import personalize
+        row = {'HE_sbp': 150, 'HE_dbp': 80, 'HE_glu': 100, 'HE_HbA1c': 6.8,
+               'HE_chol': 180, 'HE_TG': 120, 'HE_crea': 2.5, 'age': 70, 'sex': 1}
+        self.assertEqual(personalize.conditions(row), {'hypertension', 'diabetes', 'ckd'})
+        self.assertEqual(personalize.conditions({'age': 30, 'sex': 2}), set())
+
+    def test_score_rewards_gap_and_penalizes_excess(self):
+        import personalize
+        ps = pd.DataFrame({'A': [50.0, 0.0, 50.0], 'S': [0.0, 0.0, 2000.0]}, index=['f', 'g', 'h'])
+        gap, excess = pd.Series({'A': 0.5}), pd.Series({'S': 1.0})
+        target, upper = pd.Series({'A': 100.0}), pd.Series({'S': 2000.0})
+        s = personalize.score(ps, gap, excess, target, upper, pd.Series({'A': 1.0}))
+        self.assertEqual(s['f'], 0.25)          # half of target × half missing
+        self.assertEqual(s['g'], 0.0)
+        self.assertLess(s['h'], s['f'])          # same benefit, but over the sodium limit
+
+    def test_cover_is_capped_at_one_serving_of_target(self):
+        import personalize
+        ps = pd.DataFrame({'A': [100.0, 1000.0]}, index=['f', 'g'])
+        s = personalize.score(ps, pd.Series({'A': 1.0}), pd.Series(dtype=float),
+                              pd.Series({'A': 100.0}), pd.Series(dtype=float), pd.Series({'A': 1.0}))
+        self.assertEqual(s['f'], s['g'])         # a fortified food cannot win by 10×
+
+    def test_hard_filter_for_hypertension_and_ckd(self):
+        import personalize
+        ps = pd.DataFrame({'C01330': [100.0, 900.0], 'C00238': [100.0, 2000.0],
+                           'C06262': [50.0, 50.0], 'sugars_g': [0.0, 0.0], 'C00187': [0.0, 0.0]},
+                          index=['low', 'high'])
+        target = pd.Series({'C00238': 3500.0, 'C06262': 650.0})
+        ok = personalize.allowed(ps, {'hypertension'}, target, pd.Series(dtype=float))
+        self.assertEqual(ok.tolist(), [True, False])
+        ok = personalize.allowed(ps, {'ckd'}, target, pd.Series(dtype=float))
+        self.assertEqual(ok.tolist(), [True, False])
+        ok = personalize.allowed(ps, set(), target, pd.Series(dtype=float))
+        self.assertTrue(ok.all())
+
+    def test_ul_room_applies_to_everyone(self):
+        import personalize
+        ps = pd.DataFrame({'C00473': [100.0, 5000.0], 'C00023': [2.0, 2.0]}, index=['fish', 'liver'])
+        room = pd.Series({'C00473': 2500.0, 'C00023': 40.0})
+        ok = personalize.allowed(ps, set(), pd.Series(dtype=float), pd.Series(dtype=float), room)
+        self.assertEqual(ok.tolist(), [True, False])
+        intake = pd.Series({'N_RETIN': 500.0, 'N_FE': 10.0, 'N_ZN': 40.0})
+        r = personalize.ul_room(intake, 1, 25)
+        self.assertEqual(r['C00473'], 3000.0 - 500.0)     # vitamin A UL against retinol
+        self.assertEqual(r['C00038'], 0.0)                # zinc already over its UL
+
+    def test_energy_cap_shrinks_dense_servings(self):
+        import personalize
+        g = pd.Series([145.0, 116.0, 100.0, 50.0], index=['peanut', 'dried radish', 'water', 'egg'])
+        kcal = [567.0, 271.0, 0.0, 143.0]
+        groups = ['Legumes', 'Vegetables and Vegetable Products', 'Beverages', 'Dairy']
+        out = personalize.cap_by_energy(g, kcal, groups)
+        self.assertAlmostEqual(out['peanut'], 200 / 567 * 100)
+        self.assertAlmostEqual(out['dried radish'], 100 / 271 * 100)
+        self.assertEqual(out['water'], 100.0)             # no energy value: portion kept
+        self.assertEqual(out['egg'], 50.0)                # under the cap: portion kept
+
+    def test_familiarity_bonus(self):
+        import personalize
+        sc = pd.Series({'common': 1.0, 'rare': 1.0, 'foreign': 1.2, 'useless': 0.0})
+        fam = pd.Series({'common': 0.40, 'rare': 0.01, 'useless': 0.90})
+        b = personalize.familiarity_bonus(sc, fam, 1.0)
+        self.assertEqual(b['common'], 2.0)                # capped at FAM_FULL: full bonus
+        self.assertAlmostEqual(b['rare'], 1.0 + 0.01 / personalize.FAM_FULL)
+        self.assertEqual(b['foreign'], 1.2)               # outside the Korean pool: no bonus
+        self.assertEqual(b['useless'], 0.0)               # fills no gap: stays at 0
+        self.assertTrue((personalize.familiarity_bonus(sc, fam, 0.0) == sc).all())
+
+    def test_diversify_skips_repeated_stems_and_full_groups(self):
+        import personalize
+        names = {'a': 'Fish, salmon, raw', 'b': 'Fish, salmon, canned', 'c': 'Fish, carp, raw',
+                 'd': 'Chicken, liver, raw', 'e': 'Beef, variety meats and by-products, liver',
+                 'f': 'Collards, raw', 'g': 'Fish, eel, raw', 'h': 'Fish, tuna, raw'}
+        stems = pd.Series({k: personalize.name_stem(v) for k, v in names.items()})
+        self.assertEqual(stems['a'], 'fish, salmon')
+        self.assertEqual(stems['d'], stems['e'])          # all organ meats share one stem
+        groups = pd.Series({'a': 'Fish', 'b': 'Fish', 'c': 'Fish', 'd': 'Poultry', 'e': 'Beef',
+                            'f': 'Veg', 'g': 'Fish', 'h': 'Fish'})
+        top = personalize.diversify(list('abcdefgh'), stems, groups, k=5, max_per_group=3)
+        self.assertEqual(top, ['a', 'c', 'd', 'f', 'g'])
+        top = personalize.diversify(list('abcdefgh'), stems, groups, k=8, max_per_group=3)
+        self.assertEqual(len(top), 8)                     # back-fills when the rule runs short
+
+    def test_not_as_eaten_filter(self):
+        import personalize
+        rx = re.compile(personalize.NOT_AS_EATEN, re.I)
+        for name in ('Beans, navy, mature seeds, raw', 'Milk, dry, not reconstituted',
+                     'Formulated bar, MARS SNACKFOOD US', 'Soy meal, defatted, raw'):
+            self.assertTrue(rx.search(name), name)
+        for name in ('Beans, navy, mature seeds, cooked, boiled', 'Milk, whole', 'Salmon, raw'):
+            self.assertFalse(rx.search(name), name)
+
+    def test_fortified_filter(self):
+        import personalize
+        rx = re.compile(personalize.FORTIFIED, re.I)
+        for name in ('Cereals ready-to-eat, RALSTON Enriched Wheat Bran flakes',
+                     'Peanut butter, smooth, vitamin and mineral fortified',
+                     'Beverages, CYTOSPORT, Muscle Milk, ready-to-drink',
+                     'Beverages, NESTLE, Boost plus, nutritional drink',
+                     'Soymilk, chocolate, with added calcium, vitamins A and D'):
+            self.assertTrue(rx.search(name), name)
+        for name in ('Cereals, oats, regular and quick, cooked with water', 'Peanut butter, smooth',
+                     'Soybeans, green, raw', 'Rice, white, enriched, cooked',
+                     'Soymilk, original and vanilla, unfortified',
+                     'Milk, whole, 3.25% milkfat, without added vitamin A and vitamin D'):
+            self.assertFalse(rx.search(name), name)
+
+    def test_ingredient_filter(self):
+        import personalize
+        rx = re.compile(personalize.NOT_AS_EATEN, re.I)
+        for name in ('Flour, soy, defatted', 'Soy flour, full-fat, roasted', 'Fish oil, cod liver',
+                     'Quinoa, uncooked', 'Lentils, pink or red, raw',
+                     'Orange juice, 100%, frozen, not reconstituted'):
+            self.assertTrue(rx.search(name), name)
+        for name in ('Tortillas, ready-to-bake or -fry, flour', 'Lentils, mature seeds, cooked, boiled',
+                     'Rice, white, long-grain, cooked', 'Nuts, almonds, dry roasted, with salt added'):
+            self.assertFalse(rx.search(name), name)
+        self.assertTrue(rx.search('Soup, ramen noodle, any flavor, dry'))
+        self.assertTrue(rx.search('Milk, dry, whole'))
+        self.assertTrue(rx.search('Wheat flour, white, bread, enriched'))
+        self.assertTrue(rx.search('Barley, pearled, raw'))
+
+
+class KnhanesCfTest(unittest.TestCase):
+    """Building blocks of the KNHANES CF evaluation (method D)."""
+
+    def test_cosine_zero_diagonal_and_cooccurrence(self):
+        import numpy as np
+        import knhanes_cf as C
+        X = np.array([[1, 1, 0], [1, 1, 0], [0, 0, 1]])
+        S = C.cosine(X)
+        self.assertEqual(S[0, 0], 0.0)
+        self.assertAlmostEqual(S[0, 1], 1.0)              # always eaten together
+        self.assertEqual(S[0, 2], 0.0)                    # never eaten together
+
+    def test_recall_ndcg(self):
+        import knhanes_cf as C
+        r, n = C.recall_ndcg(['a', 'b', 'c'], {'a', 'c'}, k=3)
+        self.assertEqual(r, 1.0)
+        self.assertLess(n, 1.0)                           # c is at rank 3, not 2
+        self.assertEqual(C.recall_ndcg(['x', 'y'], {'a'}, k=2), (0.0, 0.0))
+
+    def test_split_hides_at_least_one(self):
+        import numpy as np
+        import knhanes_cf as C
+        vis, hid = C.split({'a', 'b', 'c'}, np.random.default_rng(0))
+        self.assertEqual(len(hid), 1)
+        self.assertEqual(set(vis) | hid, {'a', 'b', 'c'})
+        self.assertFalse(set(vis) & hid)
+
+
+class KnhanesFinalTest(unittest.TestCase):
+    """The final pipeline's ranking step (familiarity bonus, then the CF mix)."""
+
+    def test_final_rank_bonus_then_cf(self):
+        import knhanes_final as F
+        sc = pd.Series({'kor': 1.0, 'foreign': 1.5, 'rare': 1.2})
+        fam = pd.Series({'kor': 0.20, 'rare': 0.0})
+        cf = pd.Series({'kor': 0.1, 'rare': 3.0})        # 'foreign' is outside the pool: CF 0
+        self.assertEqual(list(F.final_rank(sc, fam, cf, 0.0, 0.0).index), ['foreign', 'rare', 'kor'])
+        self.assertEqual(list(F.final_rank(sc, fam, cf, 2.0, 0.0).index)[0], 'kor')   # 1.0 x 3 = 3.0
+        self.assertEqual(list(F.final_rank(sc, fam, cf, 0.0, 1.0).index)[0], 'rare')  # CF only
+
+    def test_default_is_the_final_setting(self):
+        import knhanes_final as F
+        self.assertEqual(F.SETTINGS['final (default)'], (F.DEFAULT['lam'], F.DEFAULT['beta']))
+
+
+class KnhanesMapTest(unittest.TestCase):
+    """Name rules of the KNHANES -> FDC candidate sheet (method D)."""
+
+    def test_singular(self):
+        import knhanes_map as M
+        got = [M.singular(w) for w in ('apples', 'tomatoes', 'peaches', 'berries', 'glass', 'oats')]
+        self.assertEqual(got, ['apple', 'tomato', 'peach', 'berry', 'glass', 'oat'])
+
+    def test_clean_drops_romanized_korean_and_maps_synonyms(self):
+        import knhanes_map as M
+        self.assertEqual(M.clean('Apple(Sagwa), Raw'), 'apple, raw')
+        self.assertEqual(M.clean('Yoghurt, Curd type'), 'yogurt, curd type')
+
+    def test_head_words_skip_category_prefix(self):
+        import knhanes_map as M
+        self.assertEqual(M.head_words('Beverages, coffee, brewed'), ['coffee'])
+        self.assertEqual(M.head_words('Rice flour, white'), ['rice', 'flour'])
+
+    def test_confidence_needs_score_and_energy(self):
+        import numpy as np
+        import knhanes_map as M
+        self.assertEqual(M.confidence(0.8, 50, 52), 'high')
+        self.assertEqual(M.confidence(0.8, 400, 52), 'medium')      # name fits, energy does not
+        self.assertEqual(M.confidence(0.2, 50, 52), 'low')
+        self.assertEqual(M.confidence(np.nan, 50, 52), 'none')
+
+    def test_rerun_keeps_manual_review(self):
+        import numpy as np
+        import knhanes_map as M
+        old = pd.DataFrame({'n_fcode': ['01173', '08174'], 'fdc_id': [111, np.nan],
+                            'review': ['changed', np.nan], 'note': ['short grain', np.nan]})
+        new = pd.DataFrame({'n_fcode': ['01173', '08174'], 'fdc_id': [999, 222],
+                            'review': [np.nan, np.nan], 'note': [np.nan, np.nan]})
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, 'map.csv')
+            old.to_csv(path, index=False)
+            out = M.keep_review(new.copy(), path)
+        self.assertEqual(out.fdc_id.tolist(), [111, 222])           # reviewed row kept, other untouched
+        self.assertEqual(out.review.iloc[0], 'changed')
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2 if '-v' in sys.argv else 1)

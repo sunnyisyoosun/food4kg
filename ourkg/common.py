@@ -35,7 +35,7 @@ OUT_SUB = (
     # --- F 층 (음식·성분 구성)
     (r'^(foods?|food_|group_composition|kegg_class|category_ontology)', 'food'),
     # --- 분석·검정 (추천 점수 자체가 아닌 것)
-    (r'^(e_microbe|e_autism|power_bound|learned_|diet_intervention)',
+    (r'^(e_microbe|e_autism|power_bound|learned_|diet_intervention|personalize_)',
      'analysis'),
     # --- KG 구축 부산물
     (r'^(disease_tree|mikg_xref|neurotransmitter_pathway|linking_stats'

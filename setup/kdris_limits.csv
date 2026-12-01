@@ -1,0 +1,4 @@
+nutrient,knhanes_var,kegg,kind,value,unit,sex,age_min,age_max,source
+cholesterol,N_CHOL,C00187,max_per_day,300,mg,all,19,200,"2025 KDRI Korean summary p.xi, footnote 1"
+saturated_fat,N_SFA,,max_pct_energy,7,%,all,19,200,"2025 KDRI Korean summary p.xi"
+total_sugar,N_SUGAR,,max_pct_energy,20,%,all,19,200,"2025 KDRI Korean summary p.xi"

@@ -166,6 +166,11 @@ FoodOn · Disbiome · gutMDisorder · NHANES …)는 **실행 중 재조회**하
 | `probiotic_rct.py` | 프로바이오틱스 RCT 203 편 → 25 종 | 커버리지 **21/25** 합격 · gut-brain 가정은 약함 |
 | `metabolome_check.py` | 분변 대사체 13 코호트 (관측) | KEGG/VMH 링크와 측정 상관이 **무관** |
 | `nhanes.py` | NHANES 2017-18 섭취 → PHQ-9 | `E_MODE=nhanes` 선택지. 기본값 아님 |
+| `knhanes.py` | KNHANES 2022 intake → PHQ-9, validated on 2024 | `compound_depression_knhanes.csv`. First step of personalized recommendation (`PERSONALIZE.md`) |
+| `personalize.py` | Methods A (nutrient gap × E) and C (health limits) on 5 virtual profiles; `real` runs every KNHANES 2024 adult, also from a Korean food pool (reviewed `knhanes_fdc_map.csv` links) with recall-day realism checks | `personalize_profiles.csv` (virtual-profile gate of `PERSONALIZE.md` §7), `personalize_knhanes.csv`, `personalize_knhanes_foods.csv` (aggregates only) |
+| `knhanes_map.py` | Method D step 1: top 300 KNHANES 2024 ingredients → FDC candidates for manual review; `search` finds an fdc_id | `setup/knhanes_fdc_map.csv` (review sheet; manual columns kept on re-run) |
+| `knhanes_cf.py` | Method D: item-item CF on KNHANES recall days (train 2022, test 2024 with hidden foods), KG-similarity and popularity baselines, and a CF + nutrition-score hybrid | `personalize_cf_eval.csv`, `personalize_cf_hybrid.csv` (aggregates only) |
+| `knhanes_final.py` | The final recommender: KNHANES E + familiarity bonus (λ 2) + CF mix (β 0.25) + diversity rule, with an ablation of each part on KNHANES 2024 adults | `personalize_final.csv`, `personalize_final_foods.csv` (aggregates only) |
 | `diet_intervention.py` | gutMDisorder **식이 중재** (인과 방향) | 미리 고정한 예측 **1/2 실패** → §33 |
 | `e_autism.py` | KANG 코호트로 **자폐 `E`** 를 측정에서 | 검정력 반론을 재 봤다 → §34 |
 

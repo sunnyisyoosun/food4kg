@@ -1,6 +1,6 @@
 # 개별 추천 — KNHANES × ourkg 설계 계획
 
-> **아직 하나도 측정하지 않았다.** 이 문서는 **계획**이다. 수치가 나오면
+> **2026-11-29: only the first step (estimating E) has been measured — see §10.** 나머지는 아직 **계획**이다. 수치가 나오면
 > `RESULTS.md` 에 절을 열고, 결론만 이쪽으로 당겨 온다. 계획과 결과를 같은
 > 문서에 섞으면 "하려던 것" 과 "된 것" 이 구별되지 않는다.
 
@@ -277,6 +277,447 @@ fitting 과 같은 함정).
 - `신뢰도[c]` 의 정의 — q 값 기반인지 소스 수 기반인지.
 - C 의 제약을 하드 필터로 둘지 페널티로 둘지. 하드면 후보가 과하게 줄 수 있다.
 - 추천 단위 — 단품인지 식단(끼니 조합)인지. 과제 요구를 다시 읽어야 한다.
+
+---
+
+## 10. Progress log
+
+### 2026-11-29 — Data check and KNHANES `E` (`ourkg/knhanes.py`)
+
+**Confirmed from the data** (2022 and 2024 SAS files, 9th-cycle codebook)
+
+- **PHQ-9 is present in both 2022 and 2024** (`BP_PHQ_1`–`9`, total `mh_PHQ_S`).
+  Codebook p.152 says "9th cycle, years 1 and 3 (2022, 2024) only". 8 = not applicable, 9 = unknown.
+- Adults with a complete PHQ-9 and a completed nutrition survey: **4,565** in 2022
+  (PHQ-9>=10: 208) and **5,421** in 2024 (234).
+- **The 24-hour recall covers one day per person.** In 24RC each ID has a single
+  `N_DAY`. The NHANES-style evaluation (recommend from day 1, score on day 2) is
+  not possible here.
+- 24RC is recorded per **ingredient, not per dish** (median 70–73 rows per person,
+  about 2,300 ingredient codes). **2024 has English names (`N_ENAME`) for 98.4%**
+  of rows, so mapping to FDC for method D may be easier than expected.
+- SAS strings **mix UTF-8 and CP949**. Reading with `encoding='cp949'` crashes
+  (unlike the assumption in §2). `knhanes.decode` tries both.
+- Of the 28 nutrients, **16 map to a single KEGG compound**. Fatty acids are only
+  given as SFA, MUFA, PUFA, n-3 and n-6 totals, so they cannot be split by chain.
+  The harmful side of the NHANES `E` (saturated fatty acid chains) is missing here.
+
+**Result** — estimate on 2022, validate on 2024
+
+```
+compounds 16 — q<0.05: 5 (phosphorus, beta-carotene, cholesterol, folate, potassium)
+partial correlation of the person score with PHQ-9 in 2024
+(adjusted for age, sex, log energy, income, education, smoking, BMI)
+  KNHANES (2022 estimate)  r=-0.0455 (95% -0.0734 to -0.0176)
+  Equal weights (all +1)   r=-0.0372 (95% -0.0648 to -0.0099)
+  ProMENDA                 r=-0.0278 (95% -0.0552 to +0.0019)
+  NHANES                   r=-0.0459 (95% -0.0734 to -0.0177)
+```
+
+- **All 16 compounds have β<0 (all beneficial).** That is also why sign agreement
+  with NHANES is 1.000. `E` probably measures one common factor ("eats more of all
+  nutrients") rather than telling compounds apart: the equal-weight control gives
+  almost the same r (the intervals overlap).
+- The NHANES `E` fits Korean 2024 data equally well. A weighting built on another
+  country's data transfers, which is worth noting.
+- The effect is small (|r| about 0.05), and the study is observational, not causal.
+
+### 2026-11-29 — KDRI table (`setup/kdris.csv`, `setup/kdris_limits.csv`)
+
+- Source: **2025 KDRI** (published 2025-12-31), Korean summary pages xi–xx. The
+  2020 edition named in §7 has been replaced. The errata (third revision,
+  2026-03-16) only changes the pregnancy iron EAR, so adult values are unaffected.
+- `kdris.csv`: 18 nutrients × 2 sexes × 5 adult age groups (19-29, 30-49, 50-64,
+  65-74, 75+). Values were read by column position from the PDF text and checked
+  against page images. Tests compare spot values with the source.
+- `kdris_limits.csv`: cholesterol < 300 mg/day, saturated fat < 7% and total sugar
+  ≤ 20% of energy (p.xi). These are for method C.
+- `knhanes.requirement(table, sex, age)` gives each person's target (RNI, or AI if
+  there is no RNI) and upper bound (UL, or CDRR for sodium).
+- Not included: folate UL (applies to synthetic folic acid only), niacin UL
+  (nicotinic acid only), magnesium UL (non-food sources only). The vitamin A UL
+  applies to preformed retinol.
+
+Share of KNHANES 2024 adults (n=5,856) below the target on the recall day:
+vitamin D 96%, vitamin E 91%, vitamin A 86%, calcium 84%, vitamin C 81%,
+potassium 77%, folate 74% … iron 49%, zinc 43%. Sodium is above the CDRR for 68%.
+**These are single-day intakes, not usual intakes.** Day-to-day variation makes
+"below target" look more common than it is, so a gap from one day is a rough
+signal. With most people short of most nutrients, `clip(g_u)` (§8) matters.
+
+### 2026-11-30 — Methods A + C on five virtual profiles (`ourkg/personalize.py`)
+
+*History: numbers in this subsection and the next are from before the energy cap,
+UL rule and diversity rule. Current numbers are in "Serving energy cap, KDRI ULs
+and a diversity rule" below.*
+
+The §7 gate: five profiles built from KNHANES 2024 medians of the matching sex and
+age group (healthy young man, hypertensive middle-aged man, diabetic and
+depressed older woman, underweight young woman, CKD older man). Intakes are
+scaled and health flags are set by hand. Output: `out/analysis/personalize_profiles.csv`.
+
+**Setup decisions**
+
+- Amounts are per serving: FDC food_portion median, **ignoring portions over
+  500 g** (the first run ranked whole turkeys and pork shoulders on top because
+  "1 turkey" was one of the portions).
+- Foods not eaten in their listed form are removed before ranking: the
+  `toperr.POWDER` names plus dry raw legumes, defatted meals, fortified
+  "formulated bars", dry milk and frozen concentrates (first run's top lists).
+  11,481 curated foods remain.
+- One serving counts for at most 100% of a nutrient target, so a fortified food
+  cannot win by 10×.
+- Method C hard limits per serving (25% of a daily limit): sodium for
+  hypertension, potassium and phosphorus for CKD, sugars for diabetes,
+  cholesterol for dyslipidemia. The 25% share is our choice, not a guideline.
+
+**Result** (E sources: equal weights, KNHANES, NHANES, ProMENDA)
+
+| Check (§6) | Result |
+|---|---|
+| Individuality (median Top-10 Jaccard between profiles) | 0.00–0.38; lists differ, CKD most |
+| Constraint violations | 0 in every run |
+| Sanity errors in Top-10 (`toperr` rules) | 0–4, all ModiMedDiet "extras" (fast-food sandwiches, organ meat) |
+| Nutrients below target after adding the Top-3 | 6–12 → 0–5 |
+| Same profile, KNHANES vs equal weights | 1–7 of 10 foods shared |
+
+- The lists are now mostly soybeans, fish, leafy greens, nuts, wheat germ and liver.
+- The first version let **fortified products** in (enriched ready-to-eat cereal,
+  vitamin-fortified peanut butter, protein drinks). `FORTIFIED` now drops them,
+  together with cold breakfast cereals as a group (most are fortified without
+  saying so). Flours, uncooked rice/lentils, fish oil and juice concentrates are
+  dropped by `NOT_AS_EATEN`. Numbers in the table are after these filters.
+- The "gap reduction" check is **close to circular**: the method picks foods that
+  fill gaps, so it almost always passes. It shows the code works, not that the
+  recommendation is good.
+- KNHANES and NHANES E change the lists compared with equal weights, but §10
+  showed they hardly beat equal weights on PHQ-9. A different list is not yet a
+  better list.
+
+**Implication for method A** — if every `E` has the same sign, `g_u × E` becomes
+almost the same as "foods that fill the nutrients you lack", and little of the
+depression axis remains. Choose the `E` source **by measurement** as §8 says, and
+always report equal weights as a control.
+
+### 2026-11-30 — Methods A + C on every KNHANES 2024 adult (`personalize.py real`)
+
+5,856 adults (19+, complete recall-day intake). Health flags from exam values:
+hypertension 866, diabetes 729, dyslipidemia 1,059, CKD 173, none 3,642. PHQ-9 ≥ 10:
+234. Only aggregates are written (`personalize_knhanes.csv`,
+`personalize_knhanes_foods.csv`); per-person lists are not saved, since KNHANES
+microdata may not be redistributed. Counts are unweighted (`wt_tot` not used).
+
+| Check | Equal weights | KNHANES E |
+|---|---|---|
+| Distinct Top-10 lists | 3,760 of 5,856 | 2,773 of 5,856 |
+| Median Jaccard, random pairs | 0.05 | 0.11 |
+| Constraint violations | 0 | 0 |
+| Top-10 foods hit by a `toperr` rule | 8.7% | 8.9% |
+| Nutrients below target, before → after Top-3 (median) | 8 → 1 | 8 → 1 |
+| Most frequent food (share of people) | green soybeans 64% | green soybeans 69% |
+
+- **Lists are personal, but a few foods dominate.** Almost every list is unique,
+  yet green soybeans, dried oriental radish, rice bran, wheat germ, roasted
+  soybeans and peanuts appear in 25–69% of lists. These foods are dense in many
+  KDRI nutrients at once, so they fill most gaps for most people.
+- **KNHANES E makes lists less personal** than equal weights (fewer distinct lists,
+  higher overlap): its weights favour the same few nutrients for everyone.
+- Method C shrinks the candidate pool most for CKD (median 6,464 of 11,190 foods,
+  after the potassium and phosphorus limits); people in the CKD group get more
+  similar lists to each other (median Jaccard 0.18 with equal weights).
+- **Dried foods are still a problem.** Dried radish and dried agar are scored on
+  the dried weight of an FDC portion, which overstates what one eats.
+- PHQ-9 ≥ 10 people get lists like everyone else; with one recall day and no
+  follow-up, KNHANES cannot tell whether the lists would help mood (§6).
+
+### 2026-11-30 — Serving energy cap, KDRI ULs and a diversity rule
+
+The real-person run showed three problems: FDC "1 cup" portions made dense foods
+look like one serving (1 cup of peanuts = 145 g = 820 kcal, 1 cup of dried radish
+= 116 g); a list could hold several livers; and the same few foods filled most
+lists. Changes in `personalize.py`:
+
+- **Energy cap per serving** (`cap_by_energy`): at most 200 kcal per serving,
+  100 kcal for vegetables (energy from `food_form.csv`). Our choice, not a guideline.
+- **KDRI UL for everyone** (`ul_room`): one serving may not push intake over the UL
+  of vitamin A (checked against retinol, as the UL is for preformed vitamin A),
+  vitamin D, vitamin C, calcium, phosphorus, iron or zinc. Niacin and folate ULs
+  refer to supplement forms and are not used. This removes beef and pork liver.
+- **Diversity rule** (`diversify`): one food per name stem (all organ meats share
+  one stem), at most 3 foods per FDC food group, from the 300 best foods with a
+  positive score.
+- More filters: energy drinks, crude brans and germs, seed flours, defatted
+  products, meat extender, and the American Indian/Alaska Native food group
+  (regional foods a Korean user cannot buy).
+
+**Virtual profiles** (`personalize_profiles.csv`, all four E sources)
+
+| Check | Result |
+|---|---|
+| Individuality (median Jaccard between profiles) | 0.00–0.29 |
+| Constraint violations | 0 |
+| Sanity errors in Top-10 (`toperr`) | 0 in every list (before: 0–4) |
+| Food groups per Top-10 | 4–6 |
+| Nutrients below target after the Top-3 | 6–12 → 0–6 |
+
+**Every KNHANES 2024 adult** (`personalize_knhanes.csv`; `plain` = Top-10 by score,
+`diversified` = with the diversity rule; both after the cap, UL and filters)
+
+| Check | Equal, plain | Equal, diversified | KNHANES E, plain | KNHANES E, diversified |
+|---|---|---|---|---|
+| Distinct Top-10 lists (of 5,856) | 3,408 | 4,687 | 3,577 | 4,369 |
+| Food groups per list (median) | 2 | 6 | 3 | 5 |
+| Share of people given the most frequent food | 48% | 50% | 37% | 43% |
+| Top-10 foods hit by a `toperr` rule | 1.3% | 1.7% | 4.2% | 1.6% |
+| Constraint violations | 0 | 0 | 0 | 0 |
+| Nutrients below target, before → after Top-3 (median) | 8 → 2 | 8 → 2 | 8 → 2 | 8 → 2 |
+
+- Compared with the run before these changes (most frequent food 64–69%, 8.7–8.9%
+  of foods hit by a `toperr` rule), **one food dominates less and far fewer foods
+  break a sanity rule**.
+- The diversity rule makes lists more varied (2–3 → 5–6 food groups) and more
+  distinct between people, at no cost in gap coverage. It does not stop the
+  single best food from reaching many people (it slightly raises the top share).
+- 30 (equal) and 46 (KNHANES E) people get fewer than 10 foods: they have almost
+  no gap, so few foods score above 0.
+- **The foods are still American.** Brussels sprouts, mustard spinach, canned
+  salmon, emu and BOLTHOUSE juice are fine nutrient sources, but not what a
+  Korean adult eats. Method D (map the ~300 most eaten KNHANES ingredients to
+  FDC) is the next step to rank familiar foods and to check realism against
+  what people actually ate.
+- The CKD list still contains "Water, NFS" with a near-zero score; with the
+  potassium and phosphorus limits few foods fill a gap.
+
+### 2026-11-30 — Method D step 1: KNHANES ingredient → FDC candidate sheet (`ourkg/knhanes_map.py`)
+
+Why: every list above is made of American foods. To rank foods Korean adults
+actually eat (and to build the CF axis of §4-D), the most eaten KNHANES ingredient
+codes need an FDC link.
+
+- **Top 300 ingredient codes** of KNHANES 2024 adults (19+) cover **86.8%** of all
+  grams eaten. Ranked by total grams (`share_g`, `cum_share_g`).
+- **English names:** `N_ENAME` for most codes; 16 brand items (e.g. colas) have no
+  English name and no generic code to borrow one from (`ename_source = none`).
+- **Candidates:** Foundation and SR Legacy foods only (ingredient-level, like
+  24RC; no baby food). Score = character + word TF-IDF similarity, + 0.15 when the
+  head noun matches, − 0.15 per extra head word ("Rice flour" for "Rice"), and a
+  small penalty when kcal/100 g differs from the KNHANES value.
+- **Confidence:** `high` = score ≥ 0.6 and energy within ×1.5; `medium` = score ≥ 0.4;
+  `low` below; `none` = no English name. Only `high` rows get a pre-filled `fdc_id`.
+
+| Confidence | Codes | Share of all grams |
+|---|---|---|
+| high | 96 | 39.5% |
+| medium | 110 | 21.1% |
+| low | 78 | 23.5% |
+| none | 16 | 2.8% |
+
+- A spot check of the `high` rows finds most right, but some are wrong in a
+  telling way: orange → orange juice, tomato → green tomato, radish leaf → radish
+  root, meat dumpling → potato dumpling. **Every row needs a human look**, `high`
+  included.
+- 35 codes (11.5% of grams) are Korean-specific foods (kimchi varieties, soju,
+  makgeolli, gochujang, ssamjang, eomuk, tteok, sikhye) with no close FDC food.
+  They should be `no_match` or an explicitly approximate link with a `note`.
+
+**How to review** (`setup/knhanes_fdc_map.csv`, opens in Excel; do not re-save as
+`.xlsx`)
+
+1. Work from the top: rank order is grams order, so the first 100 rows matter most.
+2. If `cand1`, `cand2` or `cand3` is right, put its id in `fdc_id`.
+3. If none is right, search: `python3 ourkg/knhanes_map.py search oranges raw`,
+   then put the id in `fdc_id`.
+4. Set `review` to `ok` (pre-filled id is right), `changed` (you edited it) or
+   `no_match`. Use `note` for approximations ("brown glutinous rice → brown rice").
+5. Re-running `knhanes_map.py` keeps every row with a `review` value.
+
+**Reviewed: the top 100 rows** (68.4% of all grams). An assistant drafted a link
+for each row (often another candidate or a searched FDC food, e.g. orange ->
+"Oranges, raw, all commercial varieties", Asian pear for Singo, whole milk for
+milk, zucchini for aehobak, potsticker for meat dumpling, colas and beers for brand
+items), and a team member checked every row in a side-by-side checklist. Result:
+81 `ok`, 2 `changed` (low-calorie cola; brand coffee mix, see rows 201–300),
+17 `no_match` (soju, makgeolli, radish kimchi varieties, gochujang, eomuk,
+garaetteok, fresh Chinese noodles, siraegi, cream bun, kongnamul). Kongnamul was
+set to `no_match` on review because FDC sprouted soybeans are far denser and would
+overstate nutrients per gram. Baechu kimchi is linked to "Cabbage, kimchi"
+although FDC energy is lower. Linked rows cover **62.4% of all grams**.
+
+**Reviewed: rows 101–200** (12.2% of all grams), same process: 70 `ok`, 1 `changed`
+(brand instant rice -> precooked white rice; that FDC item is enriched, which
+Korean rice is not), 29 `no_match` (soju, makgeolli, ssamjang, sikhye, sundae, more kimchi types, tteok, dotorimuk, gosari, chamchwi,
+yuzu and jujube tea, energy and sports drinks, fresh noodles). Approximate links
+kept with a `note`: doenjang -> miso, gochugaru -> sun-dried hot chile, Korean
+baked or steamed sweet potato -> baked sweet potato (FDC much lower in energy).
+**Top 200 linked rows cover 70.8% of all grams.**
+
+**Reviewed: rows 201–300** (6.2% of all grams): 64 `ok`, 4 `changed`, 32 `no_match`
+(soju, makgeolli, Korean soy sauce, chogochujang, galbitang, perilla leaves,
+minari, doraji, rice cakes, flavored milks, dried anchovies, hairtail, dried
+miyeok, misutgaru, tonic and sports drinks). The reviewer's own choices: coffee mix
+-> sweetened instant coffee with creamer, maesil drink -> canned apricots, pork
+head meat -> spareribs, protein powder -> Muscle Milk (fortified, so filtered out
+of recommendations anyway). Rank 88 (a brand coffee mix) was then linked to the
+same food as rank 204 so both coffee mixes are treated alike.
+
+**All 300 rows are reviewed: 215 `ok`, 7 `changed`, 78 `no_match`. Linked rows
+cover 75.4% of all grams eaten by KNHANES 2024 adults.**
+
+### 2026-11-30 — Korean food pool and a realism check (`personalize.py real`)
+
+The reviewed links give a **Korean pool**: FDC foods that stand for ingredients
+Korean adults ate (162 foods after the personalize filters; raw rice, dry noodles
+and fortified chocolate milk drop out). `run_real` now writes a third list per
+person, `korean` (same score and diversity rule, Korean pool only), and three
+realism measures taken from KNHANES itself, not from the score:
+
+- `familiar_share_mean`: mean share of adults who ate a recommended food that day
+- `ate_share_mean`: share of a person's Top-10 that the person ate that day
+- `korean_food_share`: share of recommended foods inside the Korean pool
+
+Fixes found on the way: `FORTIFIED` matched "unfortified" and "without added
+vitamin A and vitamin D", and `NOT_AS_EATEN` matched "dry roasted" (almonds),
+while "Wheat flour, ..." and raw pearled barley slipped through. The six milk
+codes were relinked to the same FDC milk **without** added vitamins A and D, since
+Korean milk is mostly unfortified.
+
+Every KNHANES 2024 adult (5,856; recall day found for 5,851):
+
+| | Equal, diversified | Equal, Korean | KNHANES E, diversified | KNHANES E, Korean |
+|---|---|---|---|---|
+| Recommended foods in the Korean pool | 2.5% | 100% | 2.8% | 100% |
+| Adults who ate a recommended food that day (mean) | 0.1% | 5.3% | 0.1% | 6.7% |
+| Top-10 foods the person ate that day | 0.1% | 4.5% | 0.1% | 5.9% |
+| Nutrients below target, before → after Top-3 (median) | 8 → 2 | 8 → 2 | 8 → 2 | 8 → 2 |
+| Constraint violations | 0 | 0 | 0 | 0 |
+| Distinct Top-10 lists | 4,717 | 1,448 | 4,387 | 2,198 |
+| Share of people given the most frequent food | 50% | 90% | 43% | 76% |
+| People with fewer than 10 foods | 30 | 148 | 46 | 322 |
+
+- **The Korean pool makes lists about 40–60 times more familiar at no cost in
+  gap coverage.** The median person still goes from 8 to 2 nutrients below target
+  after the Top-3.
+- **The cost is variety.** 162 foods are few: Atlantic mackerel is in 90% of
+  equal-weight lists, broccoli in 76% of KNHANES-E lists, and up to 322 people get
+  a short list. Many Korean staples are `no_match` (kimchi types, tteok, doenjang
+  products, dried anchovy, miyeok), so the pool leans on Western-named foods.
+- Typical Korean-pool lists: mackerel, halibut (for gwangeo), canned tuna, boiled
+  broccoli and spinach, mango, orange, gold kiwi, kefir (for drinking yogurt),
+  lean pork leg, chicken breast, mung bean sprouts, tofu.
+- Recall-day hits measure familiarity, not benefit: a food a person already ate
+  is a realistic suggestion but not necessarily a needed one.
+
+### 2026-11-30 — Familiarity bonus instead of a hard Korean pool
+
+A soft version of the Korean pool: every curated food stays a candidate, and a
+food's score is multiplied by `1 + λ · min(familiarity / 5%, 1)` (`familiarity_bonus`;
+5% is about the median familiarity in the Korean pool). Foods outside the pool get
+no bonus, and a food that fills no gap stays at 0. λ = 0.5, 1, 2
+(`blend_0.5`, `blend_1`, `blend_2`), all with the diversity rule.
+
+KNHANES E, every 2024 adult:
+
+| | diversified (λ = 0) | blend_0.5 | blend_1 | blend_2 | Korean only |
+|---|---|---|---|---|---|
+| Recommended foods in the Korean pool | 2.8% | 29.7% | 50.2% | 68.0% | 100% |
+| Adults who ate a recommended food that day (mean) | 0.1% | 2.2% | 3.6% | 5.3% | 6.7% |
+| Top-10 foods the person ate that day | 0.1% | 1.4% | 2.6% | 4.1% | 5.9% |
+| Nutrients below target after Top-3 (median, before = 8) | 2 | 2 | 2 | 2 | 2 |
+| Distinct Top-10 lists | 4,387 | 4,295 | 3,480 | 2,827 | 2,198 |
+| Share of people given the most frequent food | 43% | 46% | 58% | 73% | 76% |
+| People with fewer than 10 foods | 46 | 46 | 46 | 46 | 322 |
+
+- **λ = 2 gets most of the familiarity of the Korean-only list** (5.3% vs 6.7%)
+  **without its short lists** (46 vs 322 people) and with more distinct lists
+  (2,827 vs 2,198). λ = 1 is a middle point: half the foods are Korean-pool
+  foods, and lists stay more varied.
+- Gap coverage and constraint violations do not change with λ.
+- With equal weights, Atlantic mackerel is in about 90% of lists at every λ ≥ 0.5:
+  under equal weights it fills the most gaps, so the dominance comes from the
+  weights, not from the pool.
+- Which λ is "right" cannot be read from KNHANES: familiarity and variety trade
+  off, and nothing here measures whether people would follow the list.
+
+### 2026-11-30 — Method D: CF on recall days and a hybrid with the nutrition score (`ourkg/knhanes_cf.py`)
+
+Items: the 162 Korean-pool foods. Train: the (person × food) eaten/not-eaten
+matrix of 4,945 KNHANES **2022** adults. Test: 5,738 **2024** adults with at least
+5 pool foods on their recall day; 20% of each person's foods are hidden and every
+method ranks the rest (no person is in both years). Similarities: `S_cf` =
+co-occurrence cosine, `S_kg` = cosine of the foods' compound profiles in our KG,
+`S(a) = a·S_cf + (1-a)·S_kg`. Baseline: popularity in 2022.
+
+recall@10 (NDCG@10) of the hidden foods (`personalize_cf_eval.csv`):
+
+| Method | All 162 foods | Without the 19 staples |
+|---|---|---|
+| Popularity | 0.591 (0.583) | 0.343 (0.209) |
+| CF, a = 1 | **0.616 (0.607)** | **0.391 (0.279)** |
+| a = 0.75 | 0.601 (0.560) | 0.356 (0.259) |
+| a = 0.5 | 0.449 (0.456) | 0.307 (0.236) |
+| a = 0.25 | 0.417 (0.418) | 0.281 (0.215) |
+| KG only, a = 0 | 0.147 (0.105) | 0.099 (0.054) |
+
+- Staples = foods eaten by more than 30% of 2022 adults (garlic, salt, onions,
+  sesame oil, soy sauce, kimchi, ...). With them, popularity is hard to beat.
+  **Without them, CF beats popularity clearly** (recall +14%, NDCG +34%), so the
+  co-occurrence matrix carries personal eating patterns, not only popularity.
+- **KG similarity does not predict what people eat together**, and mixing it in
+  only lowers CF. Our KG measures what a food contains; acceptability is a
+  different axis. The KG's role stays in the nutrition score (method A).
+
+Hybrid on the same split (`personalize_cf_hybrid.csv`): candidates = pool foods
+not visible to the model and allowed by method C; rank by
+`beta·pct(CF) + (1-beta)·pct(nutrition score, KNHANES E)`.
+
+| beta (CF weight) | recall@10 of hidden foods | Nutrients below target after Top-3 (median / mean; before = 8) |
+|---|---|---|
+| 0 (nutrition only) | 0.038 | 2 / 2.31 |
+| 0.25 | 0.115 | 2 / 2.48 |
+| 0.5 | 0.194 | 3 / 3.43 |
+| 0.75 | 0.322 | 4 / 4.14 |
+| 1 (CF only) | 0.589 | 7 / 6.65 |
+
+- **beta = 0.25 triples acceptability** (0.04 → 0.12) for a small loss of benefit
+  (mean 2.31 → 2.48 nutrients below target; median unchanged). Above 0.5 the list
+  fills with staples and condiments and the nutrition benefit is mostly lost.
+- No constraint violations at any beta (method C runs first).
+- The trade-off is the main result of method D: acceptability and benefit pull in
+  different directions, and the plan's "CF as a comparison group and acceptability
+  correction" (§4-D) is the right role for it, at a small weight.
+- Limits: one recall day per person, so "would eat" is approximated by "ate on
+  that day"; staples dominate the raw numbers; nothing here measures mood.
+
+### 2026-12-01 — The final pipeline with one default setting (`ourkg/knhanes_final.py`)
+
+All parts in one pipeline, with one default: **KNHANES E, familiarity bonus
+λ = 2, CF mix β = 0.25, diversity rule**. For one person: needs → safety filter
+(method C) → nutrition score (method A, foods with a positive score) → familiarity
+bonus → CF mix by percentile rank (CF score 0 outside the Korean pool) → diversity
+rule → Top-10. Evaluated as in `knhanes_cf.py`: 5,738 KNHANES 2024 adults, 20% of
+each person's Korean-pool recall foods hidden, the visible ones not recommended
+back. Four settings on the same people and split (`personalize_final.csv`):
+
+| | Nutrition only | + familiarity (λ 2) | + CF (β 0.25) | **Final (both)** |
+|---|---|---|---|---|
+| Nutrients below target after Top-3 (median / mean; before = 8) | 2 / 2.15 | 2 / 2.31 | 2 / 2.44 | **2 / 2.47** |
+| Constraint violations | 0 | 0 | 0 | **0** |
+| Recommended foods in the Korean pool | 2.7% | 69.5% | 82.4% | **90.3%** |
+| Adults who ate a recommended food that day (mean) | 0.1% | 5.4% | 4.4% | **11.2%** |
+| Hidden recall-day foods found in the Top-10 (recall@10) | 0.0002 | 0.024 | 0.019 | **0.065** |
+| Distinct Top-10 lists | 4,279 | 3,231 | 2,912 | **3,370** |
+| Share of people given the most frequent food | 42% | 75% | 72% | **85%** |
+
+- **The two acceptability parts add up.** Together they find hidden recall-day
+  foods 2.7 times as often as either alone and lift familiarity to 11.2%, while
+  the median person still goes from 8 to 2 nutrients below target (mean 2.15 →
+  2.47). No setting breaks a limit.
+- **The price is concentration.** Atlantic mackerel is in 85% of final lists,
+  and spinach, chicken breast, orange and canned tuna in about half. These foods
+  fill many gaps and are familiar, so most people get them.
+- Typical final list: mackerel, spinach, chicken breast, orange, canned tuna,
+  lean pork leg, mung bean sprouts, Korean radish, strawberries, green chili,
+  halibut (for gwangeo), pork dumplings.
 
 ---
 
